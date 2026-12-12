@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NameGenerator from '../components/NameGenerator';
+import { CULTURES, POE2_CLASSES } from '../data/poe2';
+
+const title = 'PoE 2 Name Generator — Path of Exile 2 Lore & Character Names';
+const description =
+  'Generate lore-authentic, dark, meme, and league-starter Path of Exile 2 character, guild, and item names. 100% PoE 2 naming rule compliant.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PoE 2 Name Forge',
+    url: 'https://poe2namegen.github.io/',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    description,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What are the character naming rules in Path of Exile 2?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Path of Exile 2 character names must be 3 to 24 characters long, contain only ASCII letters (A-Z) and underscores (_), have no numbers or spaces, and be unique across the server.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I generate names for specific PoE 2 classes and ascendancies?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. You can filter by all 12 PoE 2 classes (including Warrior, Monk, Mercenary, Witch, Sorceress, Ranger, Huntress, and Druid), their ascendancies, and six Wraeclast cultures.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How does the PoE 2 Name Forge avoid generic fantasy names?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'It combines an order-2 Markov chain trained on Ezomyte, Maraketh, Vaal, Karui, Oriathan, and Kalguuran lore names with curated class and ascendancy wordbanks, plus lockable prefix/root/suffix slots.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/" jsonLd={jsonLd}>
+  <!-- Hero Heading -->
+  <section class="mb-7 text-center">
+    <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase">
+      Path of Exile 2 · Wraeclast Naming Utility
+    </p>
+    <h1 class="mt-2 font-display text-3xl font-bold tracking-wide text-gold-200 sm:text-5xl">
+      PoE 2 Name Generator
+    </h1>
+    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#b7aa94] sm:text-base">
+      Forge lore-accurate Exile names, guild tags, rare items, and league-starter IDs. Built for
+      every PoE 2 class, ascendancy, and Wraeclast culture — 100% compliant with PoE 2 naming rules.
+    </p>
+  </section>
+
+  <!-- Interactive Generator Island -->
+  <NameGenerator client:load initialMode="character" initialClassId="any" initialStyle="lore" />
+
+  <div class="poe-divider my-12" />
+
+  <!-- Class Generators Directory -->
+  <section class="space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-gold-200">
+          Generate by PoE 2 Class
+        </h2>
+        <p class="mt-1 text-sm text-[#a59985]">
+          Jump straight into a dedicated generator pre-tuned for your class, ascendancies, and lore roots.
+        </p>
+      </div>
+      <a
+        href="/naming-rules/"
+        class="text-xs font-semibold tracking-wider text-gold-300 uppercase hover:text-gold-200"
+      >
+        Read Naming Rules →
+      </a>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {POE2_CLASSES.map((cls) => (
+        <a
+          href={`/classes/${cls.slug}/`}
+          class="poe-panel group flex flex-col justify-between rounded-xl p-4 transition hover:border-gold-400/55"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-gold-200 group-hover:text-gold-300">
+                {cls.name}
+              </h3>
+              <div class="flex items-center gap-1.5">
+                <span class="rounded bg-obsidian-800 px-1.5 py-0.5 font-mono text-[10px] text-gold-300">
+                  {cls.attributes.join('/')}
+                </span>
+                {cls.status === 'upcoming' && (
+                  <span class="rounded bg-gold-500/15 px-1.5 py-0.5 text-[10px] text-gold-300">
+                    Upcoming
+                  </span>
+                )}
+              </div>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#a59985]">
+              {cls.tagline}
+            </p>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5 border-t border-gold-500/10 pt-2.5">
+            {cls.ascendancies.map((asc) => (
+              <span class="rounded bg-obsidian-950/90 px-2 py-0.5 text-[11px] text-[#c7baa3] ring-1 ring-gold-500/15">
+                {asc.name}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="poe-divider my-12" />
+
+  <!-- Wraeclast Cultures Overview -->
+  <section class="space-y-4">
+    <div>
+      <h2 class="font-display text-2xl font-bold text-gold-200">
+        Wraeclast Cultural Phonetics Engine
+      </h2>
+      <p class="mt-1 text-sm text-[#a59985]">
+        Unlike generic fantasy generators, our Lore-Friendly engine synthesizes original names from six authentic Wraeclast linguistic traditions.
+      </p>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.values(CULTURES).map((culture) => (
+        <div class="poe-panel rounded-xl p-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="font-display text-base font-bold text-gold-300">{culture.name}</h3>
+            <span class="text-[11px] text-[#8d816f]">{culture.region}</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#b7aa94]">
+            {culture.description}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {culture.corpus.slice(0, 4).map((sample) => (
+              <span class="rounded bg-obsidian-950 px-2 py-0.5 font-mono text-[11px] text-gold-200/85">
+                {sample}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="poe-divider my-12" />
+
+  <!-- Concise PoE 2 Naming Rules & FAQ -->
+  <section class="grid gap-6 lg:grid-cols-2">
+    <div class="poe-panel rounded-xl p-6">
+      <h2 class="font-display text-xl font-bold text-gold-200">
+        Path of Exile 2 Naming Rules
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-[#c7baa3]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 text-gold-400">◆</span>
+          <span>
+            <strong class="text-gold-200">Length:</strong> Must be between <code class="font-mono text-gold-300">3</code> and <code class="font-mono text-gold-300">24</code> characters.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 text-gold-400">◆</span>
+          <span>
+            <strong class="text-gold-200">Allowed Characters:</strong> Standard ASCII letters (<code class="font-mono text-gold-300">A–Z</code>) and underscores (<code class="font-mono text-gold-300">_</code>) only.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 text-gold-400">◆</span>
+          <span>
+            <strong class="text-gold-200">Restricted:</strong> No numbers (<code class="font-mono text-gold-300">0–9</code>), no spaces, no hyphens, and no accented characters.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 text-gold-400">◆</span>
+          <span>
+            <strong class="text-gold-200">Global Uniqueness:</strong> Every active Exile name must be unique on the realm—use our <em>Lock &amp; Refine</em> slots or league prefixes to claim an available name fast on launch day.
+          </span>
+        </li>
+      </ul>
+      <a
+        href="/naming-rules/"
+        class="mt-5 inline-block text-xs font-semibold tracking-wider text-gold-300 uppercase hover:text-gold-200"
+      >
+        Full Naming Rules &amp; Launch-Day Tips →
+      </a>
+    </div>
+
+    <div class="poe-panel rounded-xl p-6">
+      <h2 class="font-display text-xl font-bold text-gold-200">
+        Frequently Asked Questions
+      </h2>
+      <div class="mt-4 space-y-4 text-sm">
+        <div>
+          <h3 class="font-semibold text-gold-300">
+            How do I lock a cool prefix or suffix while re-rolling?
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#b7aa94]">
+            Click any lock button (<span class="font-mono">🔓</span>) beneath the big Spotlight name to pin that exact Prefix, Root, or Suffix. Press <kbd class="rounded bg-obsidian-800 px-1 py-0.5 font-mono text-[11px] text-gold-200">Space</kbd> to re-roll only the unlocked slots.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gold-300">
+            Do my saved Favorites stay after closing the browser?
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#b7aa94]">
+            Yes. Favorites are stored locally in your browser via <code class="font-mono">localStorage</code> with zero account required, so your league-start shortlist is ready whenever a new PoE 2 league drops.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gold-300">
+            Can I generate Guild names, Rare items, or Build titles too?
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#b7aa94]">
+            Yes—switch modes at the top of the generator or visit the dedicated <a href="/guild-names/" class="text-gold-300 underline">Guild Names</a>, <a href="/item-names/" class="text-gold-300 underline">Item Names</a>, and <a href="/build-names/" class="text-gold-300 underline">Build Names</a> pages.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

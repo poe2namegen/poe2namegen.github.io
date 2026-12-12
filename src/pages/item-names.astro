@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NameGenerator from '../components/NameGenerator';
+
+const title = 'PoE 2 Item Name Generator — Rare & Unique Wraeclast Loot';
+const description =
+  'Generate authentic Path of Exile 2 Rare two-word item names and Unique relic titles with lore flavor lines. Ideal for creators, loot filters, and RPG inspiration.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PoE 2 Item Name Generator',
+    url: 'https://poe2namegen.github.io/item-names/',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'PoE 2 Name Generator', item: 'https://poe2namegen.github.io/' },
+      { '@type': 'ListItem', position: 2, name: 'Item Names', item: 'https://poe2namegen.github.io/item-names/' },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/item-names/" jsonLd={jsonLd}>
+  <section class="mb-7 text-center">
+    <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase">
+      Path of Exile 2 · Rare &amp; Unique Relics
+    </p>
+    <h1 class="mt-2 font-display text-3xl font-bold tracking-wide text-gold-200 sm:text-5xl">
+      PoE 2 Item Name Generator
+    </h1>
+    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#b7aa94] sm:text-base">
+      Roll classic two-word <span class="text-[#f6e27f]">Rare</span> item names and{' '}
+      <span class="text-[#e07d34]">Unique</span> relic titles complete with PoE 2 base types and
+      lore flavor text.
+    </p>
+  </section>
+
+  <NameGenerator client:load initialMode="item" initialClassId="any" initialStyle="lore" />
+</BaseLayout>

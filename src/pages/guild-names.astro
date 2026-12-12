@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NameGenerator from '../components/NameGenerator';
+
+const title = 'PoE 2 Guild Name Generator — Guild Names & Clan Tags';
+const description =
+  'Generate dark, lore-accurate Path of Exile 2 guild names and matching [TAG]s inspired by Wraeclast factions, Ogham, Vastiri, Utzaal, and Kingsmarch.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PoE 2 Guild Name Generator',
+    url: 'https://poe2namegen.github.io/guild-names/',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'PoE 2 Name Generator', item: 'https://poe2namegen.github.io/' },
+      { '@type': 'ListItem', position: 2, name: 'Guild Names', item: 'https://poe2namegen.github.io/guild-names/' },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/guild-names/" jsonLd={jsonLd}>
+  <section class="mb-7 text-center">
+    <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase">
+      Path of Exile 2 · Guilds &amp; Clans
+    </p>
+    <h1 class="mt-2 font-display text-3xl font-bold tracking-wide text-gold-200 sm:text-5xl">
+      PoE 2 Guild Name Generator
+    </h1>
+    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#b7aa94] sm:text-base">
+      Rally your Atlas party under a memorable Wraeclast banner. Every roll pairs a lore-authentic
+      guild name with a matching short Guild Tag.
+    </p>
+  </section>
+
+  <NameGenerator client:load initialMode="guild" initialClassId="any" initialStyle="lore" />
+
+  <div class="poe-divider my-12" />
+
+  <section class="poe-panel rounded-xl p-6 space-y-3 text-sm text-[#b7aa94]">
+    <h2 class="font-display text-xl font-bold text-gold-200">
+      Tips for Choosing a Great PoE 2 Guild Name
+    </h2>
+    <p>
+      Great Path of Exile 2 guild names balance dark atmosphere with an easily readable 3–5 letter
+      guild tag in global and trade chat. Use the <strong class="text-gold-200">Custom Word</strong>{' '}
+      field above to anchor your group's inside joke or home region, then lock the Adjective or
+      Domain slot to iterate rapidly.
+    </p>
+  </section>
+</BaseLayout>

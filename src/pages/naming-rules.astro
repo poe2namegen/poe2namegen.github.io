@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CULTURES } from '../data/poe2';
+
+const title = 'PoE 2 Character Naming Rules, League Tips & Lore Guide';
+const description =
+  'Complete guide to Path of Exile 2 character naming rules (3-24 chars, allowed symbols, uniqueness), league-start naming tips, and Wraeclast culture lore.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Path of Exile 2 Character Naming Rules, League Tips & Wraeclast Lore Guide',
+    description,
+    url: 'https://poe2namegen.github.io/naming-rules/',
+    author: { '@type': 'Organization', name: 'PoE 2 Name Forge' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'PoE 2 Name Generator', item: 'https://poe2namegen.github.io/' },
+      { '@type': 'ListItem', position: 2, name: 'Naming Rules', item: 'https://poe2namegen.github.io/naming-rules/' },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/naming-rules/" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-4xl space-y-8">
+    <header class="text-center">
+      <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase">
+        Reference Guide
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-bold text-gold-200 sm:text-5xl">
+        PoE 2 Character Naming Rules &amp; Lore
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-[#b7aa94] sm:text-base">
+        Everything you need to know before creating your Exile at league launch—character limits,
+        forbidden symbols, availability tricks, and Wraeclast cultural conventions.
+      </p>
+    </header>
+
+    <section class="poe-panel rounded-xl p-6 space-y-4">
+      <h2 class="font-display text-2xl font-bold text-gold-200">
+        Official PoE 2 Naming Constraints
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg border border-gold-500/20 bg-obsidian-950/80 p-4">
+          <div class="text-xs font-semibold tracking-wider text-gold-400 uppercase">Length Limit</div>
+          <div class="mt-1 font-mono text-lg font-bold text-gold-200">3 – 24 Characters</div>
+          <p class="mt-1 text-xs text-[#a59985]">
+            Names shorter than 3 or longer than 24 characters are rejected at character creation.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-gold-500/20 bg-obsidian-950/80 p-4">
+          <div class="text-xs font-semibold tracking-wider text-gold-400 uppercase">Allowed Characters</div>
+          <div class="mt-1 font-mono text-lg font-bold text-gold-200">A–Z and Underscore (_)</div>
+          <p class="mt-1 text-xs text-[#a59985]">
+            Only standard English ASCII letters and underscores are permitted. No numbers, spaces, hyphens, or accents.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-sm leading-relaxed text-[#c7baa3]">
+        Every character name in Path of Exile 2 must be <strong class="text-gold-200">globally unique</strong>{' '}
+        (case-insensitive) across the realm. If a single-word name like <code class="font-mono text-gold-300">Tempest</code>{' '}
+        is already claimed, combining a Wraeclast cultural root with a class epithet (e.g.,{' '}
+        <code class="font-mono text-gold-300">ZahirTempest</code>) or adding a league prefix (e.g.,{' '}
+        <code class="font-mono text-gold-300">DotH_GrimAnvil</code>) dramatically increases your odds
+        of securing it immediately on launch day.
+      </p>
+    </section>
+
+    <section class="poe-panel rounded-xl p-6 space-y-4">
+      <h2 class="font-display text-2xl font-bold text-gold-200">
+        Wraeclast Cultural Naming Traditions
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {Object.values(CULTURES).map((culture) => (
+          <div class="rounded-lg border border-gold-500/15 bg-obsidian-950/75 p-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-base font-bold text-gold-300">{culture.name}</h3>
+              <span class="text-[11px] text-[#8d816f]">{culture.region}</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#b7aa94]">{culture.description}</p>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              {culture.corpus.slice(0, 5).map((ex) => (
+                <span class="rounded bg-obsidian-900 px-2 py-0.5 font-mono text-[11px] text-gold-200">
+                  {ex}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="text-center">
+      <a
+        href="/"
+        class="poe-btn-gold inline-block rounded-lg px-6 py-3 font-display text-sm font-bold tracking-wider uppercase"
+      >
+        Open PoE 2 Name Generator
+      </a>
+    </div>
+  </article>
+</BaseLayout>

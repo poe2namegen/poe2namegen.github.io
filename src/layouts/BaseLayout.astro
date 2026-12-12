@@ -1,0 +1,210 @@
+---
+import '../styles/global.css';
+import { POE2_CLASSES } from '../data/poe2';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, jsonLd } = Astro.props;
+const siteUrl = 'https://poe2namegen.github.io';
+const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = new URL(normalizedPath, siteUrl).toString();
+const ogImageUrl = `${siteUrl}/og-image.png`;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Character Names' },
+  { href: '/guild-names/', label: 'Guild Names' },
+  { href: '/item-names/', label: 'Item Names' },
+  { href: '/build-names/', label: 'Build Names' },
+  { href: '/naming-rules/', label: 'Naming Rules' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#090807" />
+    <meta name="google-site-verification" content="PNesw5T_utEAZhLvAaPvsuCaw372g19p6LucyzQetlI" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PoE 2 Name Forge" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PoE 2 Name Forge — Path of Exile 2 Name Generator" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Umami Analytics -->
+    <script
+      defer
+      src="https://umami.toolpings.com/script.js"
+      data-website-id="879b05fe-2d93-4318-94bf-9298f1087979"
+    ></script>
+
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+      />
+    )}
+  </head>
+  <body class="flex min-h-screen flex-col antialiased">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 border-b border-gold-500/20 bg-obsidian-950/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a href="/" class="group flex items-center gap-2.5">
+          <img
+            src="/favicon.svg"
+            alt="PoE 2 Name Forge Emblem"
+            width="30"
+            height="30"
+            class="h-7 w-7 transition group-hover:scale-105"
+          />
+          <div>
+            <span class="block font-display text-sm font-bold tracking-wider text-gold-200 uppercase sm:text-base">
+              PoE 2 Name Forge
+            </span>
+            <span class="hidden text-[10px] tracking-widest text-[#8d816f] uppercase sm:block">
+              Wraeclast Exile &amp; Lore Generator
+            </span>
+          </div>
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5" aria-label="Primary Navigation">
+          {navLinks.map((link) => {
+            const active =
+              link.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(link.href);
+            return (
+              <a
+                href={link.href}
+                class={`rounded-md px-2.5 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm ${
+                  active
+                    ? 'bg-gold-500/20 text-gold-200 ring-1 ring-gold-400/40'
+                    : 'text-[#b7aa94] hover:bg-obsidian-850 hover:text-gold-200'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-gold-500/20 bg-obsidian-950/95">
+      <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div class="grid gap-8 md:grid-cols-3">
+          <div>
+            <div class="font-display text-sm font-bold tracking-wider text-gold-300 uppercase">
+              PoE 2 Name Forge
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-[#8d816f]">
+              Fast, lore-authentic Path of Exile 2 character, guild, rare item, and build name
+              generator powered by Wraeclast culture Markov chains and class-specific wordbanks.
+            </p>
+            <p class="mt-3 text-[11px] text-[#6d6253]">
+              Fan-made community utility. Path of Exile 2 is a registered trademark of Grinding Gear
+              Games. Not affiliated with GGG.
+            </p>
+          </div>
+
+          <div>
+            <div class="font-display text-xs font-semibold tracking-wider text-gold-300 uppercase">
+              Class Name Generators
+            </div>
+            <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+              {POE2_CLASSES.map((cls) => (
+                <li>
+                  <a
+                    href={`/classes/${cls.slug}/`}
+                    class="text-[#a59985] transition hover:text-gold-200"
+                  >
+                    {cls.name} Names
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div class="font-display text-xs font-semibold tracking-wider text-gold-300 uppercase">
+              Generators &amp; Guides
+            </div>
+            <ul class="mt-3 space-y-1.5 text-xs">
+              <li>
+                <a href="/" class="text-[#a59985] transition hover:text-gold-200">
+                  PoE 2 Character Name Generator
+                </a>
+              </li>
+              <li>
+                <a href="/guild-names/" class="text-[#a59985] transition hover:text-gold-200">
+                  PoE 2 Guild Name &amp; Tag Generator
+                </a>
+              </li>
+              <li>
+                <a href="/item-names/" class="text-[#a59985] transition hover:text-gold-200">
+                  PoE 2 Rare &amp; Unique Item Name Generator
+                </a>
+              </li>
+              <li>
+                <a href="/build-names/" class="text-[#a59985] transition hover:text-gold-200">
+                  PoE 2 Build Nickname Generator
+                </a>
+              </li>
+              <li>
+                <a href="/naming-rules/" class="text-[#a59985] transition hover:text-gold-200">
+                  PoE 2 Character Naming Rules &amp; Lore Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

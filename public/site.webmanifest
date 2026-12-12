@@ -1,0 +1,21 @@
+{
+  "name": "PoE 2 Name Forge",
+  "short_name": "PoE2 Names",
+  "description": "Lore-authentic Path of Exile 2 character, guild, rare item, and build name generator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090807",
+  "theme_color": "#c8a258",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
