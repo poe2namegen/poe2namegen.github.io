@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NameChecker from '../components/NameChecker';
+import AdBanner from '../components/AdBanner.astro';
 import { CULTURES } from '../data/poe2';
 
 const title = 'PoE 2 Name Checker & Character Naming Rules (PoE2 Guide)';
@@ -43,6 +44,8 @@ const jsonLd = [
     </header>
 
     <NameChecker client:load />
+
+    <AdBanner />
 
     <section class="poe-panel rounded-xl p-6 space-y-4">
       <h2 class="font-display text-2xl font-bold text-gold-200">

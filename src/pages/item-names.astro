@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NameGenerator from '../components/NameGenerator';
+import AdBanner from '../components/AdBanner.astro';
 
 const title = 'PoE 2 Item Name Generator — Rare & Unique Wraeclast Loot';
 const description =
@@ -44,6 +45,8 @@ const jsonLd = [
   </section>
 
   <NameGenerator client:load initialMode="item" initialClassId="any" initialStyle="lore" />
+
+  <AdBanner />
 
   <div class="poe-divider my-12" />
 

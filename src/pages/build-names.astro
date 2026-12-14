@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NameGenerator from '../components/NameGenerator';
+import AdBanner from '../components/AdBanner.astro';
 
 const title = 'PoE 2 Build Name Generator — Catchy Build & Guide Titles';
 const description =
@@ -43,6 +44,8 @@ const jsonLd = [
   </section>
 
   <NameGenerator client:load initialMode="build" initialClassId="any" initialStyle="league" />
+
+  <AdBanner />
 
   <div class="poe-divider my-12" />
 

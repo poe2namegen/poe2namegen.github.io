@@ -1,0 +1,41 @@
+---
+// Responsive Adsterra display banner:
+// Desktop (>= 768px): 728x90
+// Mobile (< 768px): 320x50
+---
+
+<div
+  class="my-6 flex min-h-[50px] w-full items-center justify-center overflow-hidden md:min-h-[90px]"
+  aria-label="Advertisement"
+>
+  <script is:inline>
+    (function () {
+      var isDesktop =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(min-width: 768px)').matches;
+
+      window.atOptions = isDesktop
+        ? {
+            key: 'f6bc43ed3fbeefbe8fc46d4887468ac3',
+            format: 'iframe',
+            height: 90,
+            width: 728,
+            params: {},
+          }
+        : {
+            key: '820b6d2f40c59892b95588a939398ecc',
+            format: 'iframe',
+            height: 50,
+            width: 320,
+            params: {},
+          };
+
+      var src = isDesktop
+        ? 'https://bauval.org/22/f6bc43ed3fbeefbe8fc46d4887468ac3'
+        : 'https://bauval.org/22/820b6d2f40c59892b95588a939398ecc';
+
+      document.write('<scr' + 'ipt data-cfasync="false" src="' + src + '"></scr' + 'ipt>');
+    })();
+  </script>
+</div>
