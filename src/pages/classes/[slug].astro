@@ -19,12 +19,12 @@ const defaultCulture = CULTURES[cls.defaultCulture];
 const otherClasses = POE2_CLASSES.filter((c) => c.id !== cls.id);
 
 const ascPreview = cls.ascendancies.slice(0, 2).map((a) => a.name).join(' & ');
-const rawTitle = `PoE 2 ${cls.name} Name Generator — ${ascPreview} Names`;
+const rawTitle = `PoE 2 ${cls.name} Name Generator — ${ascPreview} (PoE2)`;
 const title =
   rawTitle.length <= 68
     ? rawTitle
-    : `PoE 2 ${cls.name} Name Generator — ${cls.ascendancies[0].name} & More`;
-const description = `Generate lore-authentic, dark, meme, and league-starter PoE 2 ${cls.name} names for ${ascPreview}. Strictly PoE 2 naming rule compliant.`;
+    : `PoE 2 ${cls.name} Name Generator — ${cls.name} Names PoE2`;
+const description = `Generate random ${cls.name} names for PoE2 & Path of Exile 2 (${ascPreview}). Lore-accurate, dark, and league-starter ideas — 100% PoE 2 naming rule compliant.`;
 
 const jsonLd = [
   {

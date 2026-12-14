@@ -44,4 +44,48 @@ const jsonLd = [
   </section>
 
   <NameGenerator client:load initialMode="item" initialClassId="any" initialStyle="lore" />
+
+  <div class="poe-divider my-12" />
+
+  <section class="grid gap-6 md:grid-cols-2">
+    <div class="poe-panel rounded-xl p-6 space-y-3">
+      <h2 class="font-display text-xl font-bold text-gold-200">
+        How PoE 2 Rare Item Names Work
+      </h2>
+      <p class="text-sm leading-relaxed text-[#b7aa94]">
+        In Path of Exile 2 (PoE2), <span class="text-[#f6e27f]">Rare</span> items pair a two-word
+        prefix-and-noun title with a base type—such as{' '}
+        <code class="font-mono text-gold-300">Blight Grip</code> or{' '}
+        <code class="font-mono text-gold-300">Soul Thirst</code>. Different equipment slots draw
+        from distinct noun pools (for example, rings use Band, Loop, Coil, while weapons lean
+        toward Edge, Bite, Ruin, and Reaver).
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        {['Grim Edge', 'Viper Coil', 'Doom Mantle', 'Dread Ward', 'Blood Song', 'Storm Nail'].map((ex) => (
+          <span class="rounded border border-gold-500/20 bg-obsidian-950 px-2.5 py-1 font-mono text-xs text-[#f6e27f]">
+            {ex}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="poe-panel rounded-xl p-6 space-y-3">
+      <h2 class="font-display text-xl font-bold text-gold-200">
+        Unique Relic Naming &amp; Flavor Text
+      </h2>
+      <p class="text-sm leading-relaxed text-[#b7aa94]">
+        <span class="text-[#e07d34]">Unique</span> items in Wraeclast read like historical
+        artifacts—often referencing a fallen figure, a Vaal or Ezomyte catastrophe, or a grim
+        allegory paired with a short flavor line. Use these rolls for custom loot filters,
+        campaign worldbuilding, or community item concepts.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        {['Crown of Ash', 'The Hollow Vigil', 'Oath of Ogham', 'Widowmaker\'s Gaze'].map((ex) => (
+          <span class="rounded border border-[#e07d34]/30 bg-obsidian-950 px-2.5 py-1 font-mono text-xs text-[#e07d34]">
+            {ex}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

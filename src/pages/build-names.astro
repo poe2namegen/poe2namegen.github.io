@@ -43,4 +43,43 @@ const jsonLd = [
   </section>
 
   <NameGenerator client:load initialMode="build" initialClassId="any" initialStyle="league" />
+
+  <div class="poe-divider my-12" />
+
+  <section class="grid gap-6 md:grid-cols-2">
+    <div class="poe-panel rounded-xl p-6 space-y-3">
+      <h2 class="font-display text-xl font-bold text-gold-200">
+        Anatomy of a Memorable PoE 2 Build Name
+      </h2>
+      <p class="text-sm leading-relaxed text-[#b7aa94]">
+        The best Path of Exile 2 (PoE2) build titles communicate both your core mechanic and your
+        playstyle vibe in three words or fewer—pairing a damage type, trigger, or defense layer
+        with a punchy hook for Path of Building, forum guides, or YouTube thumbnails.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        {['Bleedstorm Titan', 'Frostblink Chronomancer', 'Zero-Button Minion Lich', 'Tri-Elemental Deadeye'].map((ex) => (
+          <span class="rounded border border-gold-500/20 bg-obsidian-950 px-2.5 py-1 font-mono text-xs text-gold-200">
+            {ex}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="poe-panel rounded-xl p-6 space-y-3">
+      <h2 class="font-display text-xl font-bold text-gold-200">
+        Matching Build &amp; Character Names
+      </h2>
+      <p class="text-sm leading-relaxed text-[#b7aa94]">
+        Want your character ID to match your build theme without breaking PoE 2 naming rules?
+        Switch to our{' '}
+        <a href="/" class="text-gold-300 underline decoration-gold-500/40 underline-offset-2 hover:text-gold-200">
+          PoE 2 Character Name Generator
+        </a>{' '}
+        or verify your custom league-starter tag in the{' '}
+        <a href="/naming-rules/" class="text-gold-300 underline decoration-gold-500/40 underline-offset-2 hover:text-gold-200">
+          PoE2 Name Checker
+        </a>.
+      </p>
+    </div>
+  </section>
 </BaseLayout>

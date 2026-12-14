@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NameChecker from '../components/NameChecker';
 import { CULTURES } from '../data/poe2';
 
-const title = 'PoE 2 Character Naming Rules, League Tips & Lore Guide';
+const title = 'PoE 2 Name Checker & Character Naming Rules (PoE2 Guide)';
 const description =
-  'Complete guide to Path of Exile 2 character naming rules (3-24 chars, allowed symbols, uniqueness), league-start naming tips, and Wraeclast culture lore.';
+  'Instant PoE2 name checker and complete Path of Exile 2 character naming rules guide: validate 3-24 character limits, allowed symbols, and Wraeclast lore.';
 
 const jsonLd = [
   {
@@ -33,13 +34,15 @@ const jsonLd = [
         Reference Guide
       </p>
       <h1 class="mt-2 font-display text-3xl font-bold text-gold-200 sm:text-5xl">
-        PoE 2 Character Naming Rules &amp; Lore
+        PoE 2 Name Checker &amp; Naming Rules
       </h1>
       <p class="mx-auto mt-3 max-w-2xl text-sm text-[#b7aa94] sm:text-base">
-        Everything you need to know before creating your Exile at league launch—character limits,
+        Validate your Exile ID with our instant PoE2 name checker and review official character limits,
         forbidden symbols, availability tricks, and Wraeclast cultural conventions.
       </p>
     </header>
+
+    <NameChecker client:load />
 
     <section class="poe-panel rounded-xl p-6 space-y-4">
       <h2 class="font-display text-2xl font-bold text-gold-200">
