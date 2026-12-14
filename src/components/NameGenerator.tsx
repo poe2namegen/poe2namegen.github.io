@@ -7,6 +7,7 @@ import {
   type CultureId,
   type GeneratorMode,
   type NameFormat,
+  type NameGender,
   type NameStyle,
 } from '../data/poe2';
 import {
@@ -53,6 +54,12 @@ const FORMAT_OPTIONS: { id: NameFormat; label: string; example: string }[] = [
   { id: 'single', label: 'SingleWord', example: 'Zahirbell' },
 ];
 
+const GENDER_OPTIONS: { id: NameGender; label: string }[] = [
+  { id: 'any', label: 'Any' },
+  { id: 'female', label: 'Female' },
+  { id: 'male', label: 'Male' },
+];
+
 export default function NameGenerator({
   initialMode = 'character',
   initialClassId = 'any',
@@ -64,6 +71,7 @@ export default function NameGenerator({
   const [culture, setCulture] = useState<CultureId>('any');
   const [style, setStyle] = useState<NameStyle>(initialStyle);
   const [format, setFormat] = useState<NameFormat>('camel');
+  const [gender, setGender] = useState<NameGender>('any');
   const [leaguePrefix, setLeaguePrefix] = useState<string>('');
   const [customSeed, setCustomSeed] = useState<string>('');
 
@@ -123,6 +131,7 @@ export default function NameGenerator({
       nextCulture?: CultureId;
       nextStyle?: NameStyle;
       nextFormat?: NameFormat;
+      nextGender?: NameGender;
       nextLeaguePrefix?: string;
       nextSeed?: string;
       nextLocked?: LockedParts;
@@ -135,6 +144,7 @@ export default function NameGenerator({
         culture: overrides?.nextCulture ?? culture,
         style: overrides?.nextStyle ?? style,
         format: overrides?.nextFormat ?? format,
+        gender: overrides?.nextGender ?? gender,
         leaguePrefix: overrides?.nextLeaguePrefix ?? leaguePrefix,
         customSeed: overrides?.nextSeed ?? customSeed,
         locked: overrides?.nextLocked ?? locked,
@@ -158,6 +168,7 @@ export default function NameGenerator({
       culture,
       style,
       format,
+      gender,
       leaguePrefix,
       customSeed,
       locked,
@@ -275,6 +286,11 @@ export default function NameGenerator({
   const handleFormatChange = (nextFormat: NameFormat) => {
     setFormat(nextFormat);
     rollAll({ nextFormat });
+  };
+
+  const handleGenderChange = (nextGender: NameGender) => {
+    setGender(nextGender);
+    rollAll({ nextGender });
   };
 
   const handleLeaguePrefixChange = (nextLeaguePrefix: string) => {
@@ -695,8 +711,12 @@ export default function NameGenerator({
           </label>
         </div>
 
-        {/* Second Row: Format, League Prefix, Custom Seed */}
-        <div class="mt-4 grid gap-4 border-t border-gold-500/15 pt-4 sm:grid-cols-3">
+        {/* Second Row: Format, Gender, League Prefix, Custom Seed */}
+        <div
+          class={`mt-4 grid gap-4 border-t border-gold-500/15 pt-4 ${
+            mode === 'character' ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'
+          }`}
+        >
           {mode === 'character' && (
             <>
               <div class="flex flex-col gap-1.5">
@@ -711,6 +731,28 @@ export default function NameGenerator({
                       onClick={() => handleFormatChange(opt.id)}
                       class={`cursor-pointer rounded-md border px-2 py-1.5 text-xs font-medium transition ${
                         format === opt.id
+                          ? 'border-gold-400/70 bg-gold-500/20 text-gold-200'
+                          : 'border-gold-500/20 bg-obsidian-950 text-[#a59985] hover:border-gold-400/40 hover:text-gold-200'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold tracking-wider text-gold-300/90 uppercase">
+                  Gender Style
+                </span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  {GENDER_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleGenderChange(opt.id)}
+                      class={`cursor-pointer rounded-md border px-2 py-1.5 text-xs font-medium transition ${
+                        gender === opt.id
                           ? 'border-gold-400/70 bg-gold-500/20 text-gold-200'
                           : 'border-gold-500/20 bg-obsidian-950 text-[#a59985] hover:border-gold-400/40 hover:text-gold-200'
                       }`}

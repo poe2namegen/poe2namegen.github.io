@@ -3,6 +3,7 @@ import {
   CULTURES,
   EDGY_PREFIXES,
   EDGY_SUFFIXES,
+  GENDERED_GIVEN_NAMES,
   GLOBAL_MEME_TEMPLATES,
   GUILD_TEMPLATES,
   ITEM_TEMPLATES,
@@ -11,6 +12,7 @@ import {
   type CultureId,
   type GeneratorMode,
   type NameFormat,
+  type NameGender,
   type NameStyle,
   type Poe2Class,
 } from '../data/poe2';
@@ -47,6 +49,7 @@ export interface GeneratorOptions {
   culture: CultureId;
   style: NameStyle;
   format: NameFormat;
+  gender?: NameGender;
   leaguePrefix: string;
   customSeed?: string;
   locked?: LockedParts;
@@ -180,12 +183,20 @@ function generateCharacterEntry(opts: GeneratorOptions): GeneratedEntry {
   let suffix = '';
 
   const seedClean = opts.customSeed ? capitalize(opts.customSeed).slice(0, 10) : '';
+  const gender = opts.gender ?? 'any';
+  const genderedPool =
+    gender !== 'any' ? GENDERED_GIVEN_NAMES[gender][culture] : null;
+  const pickGivenName = () =>
+    genderedPool ? pick(genderedPool) : generateLoreWord(culture, 5, 8);
 
   if (opts.style === 'meme') {
     const memeSource =
       Math.random() < 0.65 ? pick(cls.memes) : pick(GLOBAL_MEME_TEMPLATES);
-    if (seedClean) {
-      prefix = locked.prefix && prev.prefix ? prev.prefix : seedClean;
+    if (seedClean || genderedPool) {
+      prefix =
+        locked.prefix && prev.prefix
+          ? prev.prefix
+          : seedClean || pick(genderedPool!);
       root = locked.root && prev.root ? prev.root : pick(rootPool);
       suffix = locked.suffix && prev.suffix ? prev.suffix : '';
     } else {
@@ -199,12 +210,12 @@ function generateCharacterEntry(opts: GeneratorOptions): GeneratedEntry {
       suffix = locked.suffix && prev.suffix ? prev.suffix : '';
     }
   } else if (opts.style === 'lore') {
-    // Lore mode: blend Markov Wraeclast original names with culture/class roots
+    // Lore mode: blend Markov Wraeclast original names (or gendered lore names) with culture/class roots
     if (opts.format === 'single') {
       prefix =
         locked.prefix && prev.prefix
           ? prev.prefix
-          : seedClean || generateLoreWord(culture, 5, 9);
+          : seedClean || (genderedPool ? pick(genderedPool) : generateLoreWord(culture, 5, 9));
       root =
         locked.root && prev.root
           ? prev.root
@@ -216,11 +227,11 @@ function generateCharacterEntry(opts: GeneratorOptions): GeneratedEntry {
       prefix =
         locked.prefix && prev.prefix
           ? prev.prefix
-          : seedClean || generateLoreWord(culture, 5, 8);
+          : seedClean || pickGivenName();
       root =
         locked.root && prev.root
           ? prev.root
-          : Math.random() < 0.55
+          : Math.random() < 0.55 || genderedPool
             ? pick(rootPool)
             : generateLoreWord(culture, 4, 7);
       suffix =
@@ -234,13 +245,15 @@ function generateCharacterEntry(opts: GeneratorOptions): GeneratedEntry {
     prefix =
       locked.prefix && prev.prefix
         ? prev.prefix
-        : seedClean || pick([...EDGY_PREFIXES, ...prefixPool]);
+        : seedClean || (genderedPool ? pick(genderedPool) : pick([...EDGY_PREFIXES, ...prefixPool]));
     root =
       locked.root && prev.root
         ? prev.root
-        : Math.random() < 0.35
-          ? generateLoreWord(culture, 5, 7)
-          : pick(rootPool);
+        : genderedPool
+          ? pick([...EDGY_SUFFIXES, ...rootPool])
+          : Math.random() < 0.35
+            ? generateLoreWord(culture, 5, 7)
+            : pick(rootPool);
     suffix =
       locked.suffix && prev.suffix
         ? prev.suffix
@@ -252,7 +265,7 @@ function generateCharacterEntry(opts: GeneratorOptions): GeneratedEntry {
     prefix =
       locked.prefix && prev.prefix
         ? prev.prefix
-        : seedClean || pick(prefixPool);
+        : seedClean || (genderedPool ? pick(genderedPool) : pick(prefixPool));
     root = locked.root && prev.root ? prev.root : pick(rootPool);
     suffix =
       locked.suffix && prev.suffix

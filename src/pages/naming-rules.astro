@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NameChecker from '../components/NameChecker';
 import AdBanner from '../components/AdBanner.astro';
+import NativeAd from '../components/NativeAd.astro';
 import { CULTURES } from '../data/poe2';
 
-const title = 'PoE 2 Name Checker & Character Naming Rules (PoE2 Guide)';
+const title = 'PoE 2 Name Checker, Naming Rules & How to Rename (PoE2 Guide)';
 const description =
-  'Instant PoE2 name checker and complete Path of Exile 2 character naming rules guide: validate 3-24 character limits, allowed symbols, and Wraeclast lore.';
+  'Instant PoE2 name checker and complete Path of Exile 2 naming rules guide: validate 3-24 character limits, learn how to rename a PoE 2 character, and explore Wraeclast lore.';
 
 const jsonLd = [
   {
@@ -43,9 +44,11 @@ const jsonLd = [
       </p>
     </header>
 
+    <AdBanner />
+
     <NameChecker client:load />
 
-    <AdBanner />
+    <NativeAd />
 
     <section class="poe-panel rounded-xl p-6 space-y-4">
       <h2 class="font-display text-2xl font-bold text-gold-200">
@@ -70,19 +73,56 @@ const jsonLd = [
       </div>
 
       <p class="text-sm leading-relaxed text-[#c7baa3]">
-        Every character name in Path of Exile 2 must be <strong class="text-gold-200">globally unique</strong>{' '}
-        (case-insensitive) across the realm. If a single-word name like <code class="font-mono text-gold-300">Tempest</code>{' '}
-        is already claimed, combining a Wraeclast cultural root with a class epithet (e.g.,{' '}
-        <code class="font-mono text-gold-300">ZahirTempest</code>) or adding a league prefix (e.g.,{' '}
-        <code class="font-mono text-gold-300">DotH_GrimAnvil</code>) dramatically increases your odds
-        of securing it immediately on launch day.
+        Every character name in Path of Exile 2 (and Path of Exile 1) must be{' '}
+        <strong class="text-gold-200">globally unique</strong> (case-insensitive) across the realm.
+        If a single-word name like <code class="font-mono text-gold-300">Tempest</code> is already
+        claimed, combining a Wraeclast cultural root with a class epithet (e.g.,{' '}
+        <code class="font-mono text-gold-300">ZahirTempest</code>) or adding a new league prefix
+        (e.g., <code class="font-mono text-gold-300">DotH_GrimAnvil</code>) dramatically increases
+        your odds of securing it immediately on launch day.
       </p>
+    </section>
+
+    <section id="rename" class="poe-panel rounded-xl p-6 space-y-3">
+      <h2 class="font-display text-2xl font-bold text-gold-200">
+        Can You Rename a Character in PoE 2?
+      </h2>
+      <p class="text-sm leading-relaxed text-[#c7baa3]">
+        Currently, Path of Exile 2 does <strong class="text-gold-200">not</strong> include an
+        in-game character rename button or microtransaction. If you want to rename an existing PoE 2
+        character, you have two options:
+      </p>
+      <ul class="space-y-2 text-sm text-[#c7baa3]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 text-gold-400">◆</span>
+          <span>
+            <strong class="text-gold-200">Contact GGG Support:</strong> Email{' '}
+            <code class="font-mono text-gold-300">support@grindinggear.com</code> with your account
+            name, current character name, and 2–3 valid replacement names (checked above). Support
+            can manually process a rename as long as the new name is available.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 text-gold-400">◆</span>
+          <span>
+            <strong class="text-gold-200">Swap Names Between Your Own Characters:</strong> Deleting a
+            placeholder character frees its name immediately on the realm, so many players reserve a
+            new league name on a level 1 character beforehand and delete it right when the league
+            starts.
+          </span>
+        </li>
+      </ul>
     </section>
 
     <section class="poe-panel rounded-xl p-6 space-y-4">
       <h2 class="font-display text-2xl font-bold text-gold-200">
         Wraeclast Cultural Naming Traditions
       </h2>
+      <p class="text-sm leading-relaxed text-[#b7aa94]">
+        The world of Path of Exile and Path of Exile 2 is called{' '}
+        <strong class="text-gold-200">Wraeclast</strong>—a dark continent surrounded by islands such
+        as Oriath and the Karui Archipelago. Each major faction carries its own phonetic style:
+      </p>
       <div class="grid gap-4 sm:grid-cols-2">
         {Object.values(CULTURES).map((culture) => (
           <div class="rounded-lg border border-gold-500/15 bg-obsidian-950/75 p-4">

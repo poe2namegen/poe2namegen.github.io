@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NameGenerator from '../components/NameGenerator';
 import AdBanner from '../components/AdBanner.astro';
+import NativeAd from '../components/NativeAd.astro';
 import { CULTURES, POE2_CLASSES } from '../data/poe2';
 
-const title = 'PoE 2 Name Generator — Path of Exile 2 & PoE2 Character Names';
+const title = 'PoE 2 Name Generator — Path of Exile & PoE2 Character Names';
 const description =
-  'Random PoE2 name generator for Path of Exile 2 character names, guild tags, rare items, and builds. Class-tuned, lore-authentic, with a built-in PoE 2 name checker.';
+  'Random Path of Exile & PoE 2 name generator for male, female, and lore-accurate Exile names, guild tags, rare items, and builds. Works for PoE 1 & PoE 2 with a built-in name checker.';
 
 const jsonLd = [
   {
@@ -51,6 +52,22 @@ const jsonLd = [
           text: 'It combines an order-2 Markov chain trained on Ezomyte, Maraketh, Vaal, Karui, Oriathan, and Kalguuran lore names with curated class and ascendancy wordbanks, plus lockable prefix/root/suffix slots.',
         },
       },
+      {
+        '@type': 'Question',
+        name: 'Does this Path of Exile name generator work for PoE 1 as well as PoE 2?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Path of Exile 1 and Path of Exile 2 share the same Wraeclast world, cultural naming traditions, and character name rules (3-24 ASCII letters and underscores), so every generated name works in both PoE 1 and PoE 2.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I generate female or male character names for PoE 2?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Use the Gender Style toggle (Any, Female, or Male) in the character generator to pull female or male Wraeclast given names tailored to your chosen class and culture.',
+        },
+      },
     ],
   },
 ];
@@ -58,26 +75,30 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} canonicalPath="/" jsonLd={jsonLd}>
   <!-- Hero Heading -->
-  <section class="mb-7 text-center">
+  <section class="mb-4 text-center">
     <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase">
-      Path of Exile 2 · Wraeclast Naming Utility
+      Path of Exile &amp; PoE 2 · Wraeclast Naming Utility
     </p>
     <h1 class="mt-2 font-display text-3xl font-bold tracking-wide text-gold-200 sm:text-5xl">
       PoE 2 Name Generator
     </h1>
-    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#b7aa94] sm:text-base">
-      Forge random, lore-accurate Exile names, guild tags, rare items, and league-starter IDs for
-      every PoE2 class, ascendancy, and Wraeclast culture — or validate your own ID with our{' '}
+    <p class="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#b7aa94] sm:text-base">
+      Forge random, lore-accurate male &amp; female Exile names, guild tags, rare items, and new-league
+      IDs for Path of Exile 1 &amp; PoE 2 — or validate your own ID with our{' '}
       <a href="/naming-rules/" class="text-gold-300 underline decoration-gold-500/40 underline-offset-2 hover:text-gold-200">
         PoE 2 name checker
       </a>.
     </p>
   </section>
 
+  <!-- Above-the-fold Display Banner -->
+  <AdBanner />
+
   <!-- Interactive Generator Island -->
   <NameGenerator client:load initialMode="character" initialClassId="any" initialStyle="lore" />
 
-  <AdBanner />
+  <!-- Native Banner directly below the generator -->
+  <NativeAd />
 
   <div class="poe-divider my-12" />
 
@@ -234,6 +255,23 @@ const jsonLd = [
           </h3>
           <p class="mt-1 text-xs leading-relaxed text-[#b7aa94]">
             Yes. Favorites are stored locally in your browser via <code class="font-mono">localStorage</code> with zero account required, so your league-start shortlist is ready whenever a new PoE 2 league drops.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gold-300">
+            Does this work as a Path of Exile 1 (PoE) name generator too?
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#b7aa94]">
+            Yes. Both PoE 1 and PoE 2 take place in <strong class="text-gold-200">Wraeclast</strong> and use the same character naming rules, so any generated male, female, or lore-friendly name works in both games—and you can filter by Gender Style or League Prefix for every new league launch.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gold-300">
+            Can I rename a character in Path of Exile 2?
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#b7aa94]">
+            PoE 2 does not have a self-serve rename button in-game, but GGG Support can process manual character renames. See our{' '}
+            <a href="/naming-rules/#rename" class="text-gold-300 underline">PoE 2 rename &amp; naming rules guide</a> for details.
           </p>
         </div>
         <div>

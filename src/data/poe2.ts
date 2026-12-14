@@ -1,6 +1,7 @@
 export type GeneratorMode = 'character' | 'guild' | 'item' | 'build';
 export type NameStyle = 'lore' | 'edgy' | 'meme' | 'league';
 export type NameFormat = 'camel' | 'underscore' | 'single';
+export type NameGender = 'any' | 'female' | 'male';
 export type CultureId =
   | 'any'
   | 'ezomyte'
@@ -596,6 +597,74 @@ export const POE2_CLASSES: Poe2Class[] = [
     sampleNames: ['ScarletRapier', 'GildedRiposte', 'ArenaVictor', 'VaganBlade', 'CrimsonParry', 'SilverCrest'],
   },
 ];
+
+export const GENDERED_GIVEN_NAMES: Record<
+  Exclude<NameGender, 'any'>,
+  Record<Exclude<CultureId, 'any'>, string[]>
+> = {
+  female: {
+    ezomyte: [
+      'Una', 'Morwen', 'Branwen', 'Elowen', 'Veyra', 'Orlaith', 'Niamh',
+      'Gwenyth', 'Freydis', 'Maelis', 'Kaelith', 'Rowan', 'Aisling', 'Brenna',
+      'Sybilla', 'Tamsin', 'Astrid', 'Ylva',
+    ],
+    maraketh: [
+      'Asala', 'Zarka', 'Risu', 'Balbala', 'Kira', 'Safi', 'Nadia', 'Farah',
+      'Soraya', 'Layla', 'Samira', 'Amina', 'Zayna', 'Nour', 'Yara', 'Talia',
+      'Aziza', 'Sahra', 'Zora', 'Shira',
+    ],
+    vaal: [
+      'Atziri', 'Alva', 'Ixchel', 'Vipera', 'Xochitl', 'Toci', 'Cihuati',
+      'Citlali', 'Nayeli', 'Metztli', 'Yaretzi', 'Zeltzin', 'Zyanya', 'Itzel',
+      'Quetzali', 'Malinali',
+    ],
+    karui: [
+      'Hinekora', 'Lani', 'Nessa', 'Tasalio', 'Kauri', 'Marama', 'Aroha',
+      'Moana', 'Rangi', 'Whetu', 'Hine', 'Pania', 'Tui', 'Maia', 'Kora', 'Rona',
+    ],
+    oriathan: [
+      'Cassia', 'Helena', 'Clarissa', 'Piety', 'Zana', 'Jun', 'Aurelia',
+      'Valeria', 'Livia', 'Seraphina', 'Octavia', 'Camilla', 'Vespera', 'Isolde',
+      'Lyra', 'Marcella', 'Nyx', 'Evangeline',
+    ],
+    kalguuran: [
+      'Gwennen', 'Freya', 'Sigrid', 'Ingrid', 'Hilda', 'Solvig', 'Thyra',
+      'Runa', 'Eira', 'Signe', 'Liv', 'Brynja', 'Kari', 'Valka', 'Sif', 'Ragnhild',
+    ],
+  },
+  male: {
+    ezomyte: [
+      'Rigwald', 'Geonor', 'Renly', 'Lachlann', 'Finn', 'Bramwell', 'Torin',
+      'Caelen', 'Vargen', 'Draven', 'Aldric', 'Garrick', 'Soren', 'Ulric',
+      'Corvus', 'Tormund', 'Ronan', 'Wulfgar', 'Halvar', 'Alaric',
+    ],
+    maraketh: [
+      'Jamanra', 'Zahir', 'Tariq', 'Malik', 'Qasim', 'Rashid', 'Vashir',
+      'Kalim', 'Darius', 'Hakeem', 'Idris', 'Salim', 'Rami', 'Kamil', 'Suhail',
+      'Faisal', 'Jafar', 'Mazin',
+    ],
+    vaal: [
+      'Doryani', 'Zerphi', 'Xopec', 'Matatl', 'Tacati', 'Tzalan', 'Zolin',
+      'Tezcat', 'Chaac', 'Kukul', 'Tlaloc', 'Yaxkin', 'Itzam', 'Acatl', 'Ocelotl',
+      'Tepoz', 'Chimal',
+    ],
+    karui: [
+      'Kaom', 'Tukohama', 'Ngamahu', 'Hyrri', 'Utula', 'Kiloava', 'Rongokurai',
+      'Arohongui', 'Valako', 'Ramako', 'Tawhoa', 'Rakiata', 'Tane', 'Kahu',
+      'Mako', 'Rangi', 'Tamati',
+    ],
+    oriathan: [
+      'Dominus', 'Malachai', 'Voll', 'Innocence', 'Sin', 'Bannon', 'Kirac',
+      'Venarius', 'Cadiro', 'Victario', 'Marcus', 'Cassius', 'Lucius', 'Tiberius',
+      'Valerius', 'Decimus', 'Gaius', 'Sextus',
+    ],
+    kalguuran: [
+      'Dannig', 'Rog', 'Tujen', 'Vorana', 'Medved', 'Olroth', 'Bjorn',
+      'Leif', 'Ragnar', 'Eirik', 'Gunnar', 'Ivar', 'Magnus', 'Torvald',
+      'Stellan', 'Hakon', 'Viggo', 'Sven',
+    ],
+  },
+};
 
 export const EDGY_PREFIXES = [
   'Abyssal', 'Ashen', 'Blight', 'Blood', 'Cinder', 'Corrupt', 'Dread', 'Foul',

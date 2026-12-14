@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NameGenerator from '../components/NameGenerator';
 import AdBanner from '../components/AdBanner.astro';
+import NativeAd from '../components/NativeAd.astro';
 
 const title = 'PoE 2 Guild Name Generator — Guild Names & Clan Tags';
 const description =
@@ -30,7 +31,7 @@ const jsonLd = [
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/guild-names/" jsonLd={jsonLd}>
-  <section class="mb-7 text-center">
+  <section class="mb-4 text-center">
     <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase">
       Path of Exile 2 · Guilds &amp; Clans
     </p>
@@ -43,9 +44,11 @@ const jsonLd = [
     </p>
   </section>
 
+  <AdBanner />
+
   <NameGenerator client:load initialMode="guild" initialClassId="any" initialStyle="lore" />
 
-  <AdBanner />
+  <NativeAd />
 
   <div class="poe-divider my-12" />
 
