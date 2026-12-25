@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NameGenerator from '../components/NameGenerator';
 import AdBanner from '../components/AdBanner.astro';
 import NativeAd from '../components/NativeAd.astro';
+import RollANameSection from '../components/RollANameSection.astro';
 import { CULTURES, POE2_CLASSES } from '../data/poe2';
 
 const title = 'PoE 2 Name Generator — Path of Exile & PoE2 Character Names';
@@ -158,6 +159,11 @@ const jsonLd = [
       ))}
     </div>
   </section>
+
+  <div class="poe-divider my-12" />
+
+  <!-- Cross-promotion: More Game Name Generators on RollAName -->
+  <RollANameSection variant="full" />
 
   <div class="poe-divider my-12" />
 
